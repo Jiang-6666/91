@@ -1,0 +1,18 @@
+FoundationModelsUsed
+
+Unit: FIT2099 – Object-Oriented Design & Implementation
+Assessment: Assignment 2
+Group: MA_Applied02_GroupC
+
+Foundation Models Used:
+- ChatGPT (GPT-5 by OpenAI)
+
+Purpose of Use:
+- Addition of debugging prints to identify errors in code section.
+- Guided assistance in writing Javadoc documentation for the Animal, Spawner, and related subclasses in REQ2.
+- Support in finding the relationships in UML diagrams.
+- To generate ideas for the design rationale to align with SOLID, DRY, and OOP principles.
+
+Extent of Use:
+- All code, diagrams, and documentation were reviewed, tested, and validated by the students.
+- We are responsible for the accuracy, integrity, and ethical submission of all content.
