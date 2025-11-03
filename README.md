@@ -125,3 +125,71 @@ Adjacency transmission occurs at approximately configured rates when standing ne
 Blizzard trigger fires only under Blizzard + avg Warmth ≤ 2 (last 3 turns) at ~15%; otherwise does not.
 Cures remove the disease immediately when the correct fruit is consumed; wrong fruit does not cure (and follows your stated consume/not-consume rule).
 Compatible with movement, combat, and inventory; no engine modifications.
+
+REQ5 Proposal: Project Chimera - The Storm Seer's Prophecy ⛈️
+Core Concept
+This feature integrates two APIs to create a dynamic weather system personified by a new, mystical NPC: The Storm Seer. The game will fetch real-world weather data to alter the environment and survival mechanics. The Storm Seer, a rare wandering NPC, will interpret this weather, providing the player with unique, AI-generated monologues that serve as both lore and a gameplay hint about current and upcoming conditions.
+
+APIs of Choice
+This project will utilize two distinct APIs for a layered integration:
+
+OpenWeatherMap API (Systemic API):
+
+Role: To provide the raw, real-world weather data (e.g., "Rain," "Snow," current temperature). This API drives the systemic environmental changes.
+
+Justification: It has a reliable free tier and provides the exact data points needed to influence the game's core mechanics.
+
+Google Gemini API (Narrative API):
+
+Role: To generate creative, thematic dialogue for the Storm Seer NPC. This API provides the narrative layer.
+
+
+Justification: It directly follows the example given in the requirement  and allows for highly dynamic, non-repetitive NPC interactions.
+
+Key Features & Gameplay Integration
+Dynamic Weather System (Driven by OpenWeatherMap):
+
+Dynamic Warmth: The warmth decay rate will be tied to the real-world temperature. A cold day in Melbourne means faster warmth drain in-game.
+
+Environmental Effects: "Rain" will extinguish fires faster, while "Snow" will cause Snow ground tiles to appear and significantly increase warmth drain.
+
+The Storm Seer (New NPC, Driven by Gemini):
+
+Unique Interaction: A new NPC, the Storm Seer, will occasionally appear on the map. When the player interacts with him, the game will trigger a call to the Gemini API.
+
+AI-Generated Monologues: The prompt sent to Gemini will include the current weather data fetched from OpenWeatherMap. For example: "Generate a short, cryptic monologue from the perspective of a mystical seer about the current weather, which is 'Light Rain, 10°C'."
+
+Gameplay Hint: The Storm Seer's response will not just be flavor text. It will be a cryptic hint about the current conditions and what might come next (e.g., "The sky weeps today, but these are but gentle tears before the coming icy breath..."), giving the player a valuable strategic advantage.
+
+Technical Implementation & SOLID Principles
+This design will be highly modular and adhere to SOLID principles:
+
+Single Responsibility Principle (SRP):
+
+A WeatherService class will be solely responsible for the OpenWeatherMap API call.
+
+A separate DialogueService class will be solely responsible for the Gemini API call.
+
+The StormSeer NPC class will handle its own attributes and actions, not API logic.
+
+Open/Closed Principle (OCP): We will use a WeatherEffect interface with concrete implementations (RainEffect, SnowEffect). This allows new weather types to be added without modifying existing code.
+
+New Classes to be Implemented
+This design will introduce more than the required five new classes:
+
+WeatherService (Higher-level class: for OpenWeatherMap API)
+
+DialogueService (Higher-level class: for Gemini API)
+
+StormSeer (The NPC Actor class itself)
+
+WeatherEffect (Interface)
+
+RainEffect (Lower-level class)
+
+SnowEffect (Lower-level class)
+
+TalkToAction (A new Action to interact with the NPC)
+
+Conclusion
+This proposal, "The Storm Seer's Prophecy," creates a deeply integrated HD feature. It uses one API (OpenWeatherMap) to create systemic gameplay challenges and a second API (Gemini) to provide a dynamic, narrative-rich way for the player to engage with that system. This two-layered API approach is original, technically robust, and creates meaningful, emergent gameplay that directly fulfills and exceeds the requirements of REQ5.
